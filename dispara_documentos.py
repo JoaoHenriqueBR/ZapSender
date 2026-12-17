@@ -349,6 +349,15 @@ def main():
                 f.write(telefone + "\n")
 
             # --- LÓGICA DE PAUSA ---
+            # Verifica se está no horário comercial
+            if hora_atual < 9 or hora_atual >= 21:
+                print("Sistema interrompido devido ao fim do horário comercial")
+                while hora_atual < 9 or hora_atual >= 21:
+                    print(f"(PAUSADO ATÉ AS 9h) - Hora Atual: {hora_atual}")
+                    time.sleep(3600)
+                else:
+                    print("Retomando envio...")
+                    time.sleep(1)
             if total_enviados > 0 and total_enviados % 30 == 0 and i < len(lista_completa) - 1:
                 pausa = random.uniform(480, 1200)
                 print(f"🛑 Limite de {total_enviados} envios atingido. Pausando por {pausa:.0f}s para segurança...")
